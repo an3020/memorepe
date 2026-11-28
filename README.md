@@ -53,7 +53,7 @@ lib/                       Utilidades (supabase, seo, blog, niveles, fechas...)
 supabase/                  Scripts SQL con fecha, para ejecutar en el SQL Editor
 contenido/                 Material fuente de bancos oficiales (CSV)
 public/                    Imágenes y archivos estáticos (blog, preguntas)
-middleware.ts              Refresco de sesión y rutas protegidas
+proxy.ts                   Refresco de sesión, bloqueo de usuarios y caché de rutas públicas (antes middleware.ts)
 ```
 
 ## Convenciones del proyecto

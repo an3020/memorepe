@@ -35,6 +35,7 @@ export async function generateMetadata({ params }) {
       description: art.excerpt || '',
       type: 'article',
       url: 'https://memorepe.com/blog/' + slug,
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Memorepe: tu próximo examen ya tiene fecha' }],
     },
   }
 }

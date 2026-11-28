@@ -50,6 +50,7 @@ export async function generateMetadata({ params }) {
       description: desc,
       type: 'website',
       url: 'https://memorepe.com/quiz/' + id,
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Memorepe: tu próximo examen ya tiene fecha' }],
     },
   }
 }

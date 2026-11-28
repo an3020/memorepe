@@ -18,7 +18,7 @@ function isPublicRoute(pathname: string) {
   return publicRoutes.some(r => pathname.startsWith(r)) || pathname === '/'
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Rutas que nunca bloqueamos
