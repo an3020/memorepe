@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { MIN_PREGUNTAS_INDEX } from '@/lib/seo'
+import { estaPublicado } from '@/lib/blog'
 
 export const revalidate = 0 // siempre fresco
 
@@ -50,14 +51,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogUrls: MetadataRoute.Sitemap = fs.existsSync(postsDir)
     ? fs.readdirSync(postsDir)
       .filter(f => f.endsWith('.md'))
-      .map(file => {
+      .flatMap(file => {
         const { data } = matter(fs.readFileSync(path.join(postsDir, file), 'utf8'))
-        return {
+        if (!estaPublicado(data.date)) return [] // programadas: todavía no
+        return [{
           url: `https://memorepe.com/blog/${data.slug || file.replace('.md', '')}`,
           lastModified: new Date(data.date || new Date()),
           changeFrequency: 'monthly' as const,
           priority: 0.8,
-        }
+        }]
       })
     : []
 

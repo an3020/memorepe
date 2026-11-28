@@ -1,6 +1,11 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import { estaPublicado } from '@/lib/blog'
+
+// Publicación programada: el índice se calcula en cada visita para mostrar
+// solo las entradas cuya fecha ya llegó.
+export const dynamic = 'force-dynamic'
 
 function getArticulos() {
   const postsDir = path.join(process.cwd(), 'app/blog/posts')
@@ -18,6 +23,7 @@ function getArticulos() {
         image: data.image || null,
       }
     })
+    .filter(a => estaPublicado(a.date))
     .sort((a, b) => new Date(b.date) - new Date(a.date))
 }
 

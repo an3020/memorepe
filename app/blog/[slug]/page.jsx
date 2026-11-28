@@ -5,6 +5,7 @@ import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
 import { notFound } from 'next/navigation'
+import { estaPublicado } from '@/lib/blog'
 
 async function getArticulo(slug) {
   const postsDir = path.join(process.cwd(), 'app/blog/posts')
@@ -17,6 +18,7 @@ async function getArticulo(slug) {
   if (!file) return null
   const content = fs.readFileSync(path.join(postsDir, file), 'utf8')
   const { data, content: body } = matter(content)
+  if (!estaPublicado(data.date)) return null // programada para el futuro
   const processed = await remark().use(html).process(body)
   return { ...data, content: processed.toString() }
 }
