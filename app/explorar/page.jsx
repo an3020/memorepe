@@ -168,6 +168,7 @@ export default async function Explorar({ searchParams }) {
         <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
           <a href="/dashboard" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Inicio</a>
           <a href="/explorar" style={{ fontSize: '13px', fontWeight: '500', color: '#111', textDecoration: 'none' }}>Explorar</a>
+          <a href="/blog" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Blog</a>
           <a href="/crear-quiz" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Crear quiz</a>
         </div>
       </nav>

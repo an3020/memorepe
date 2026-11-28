@@ -12,7 +12,7 @@ image: "/blog/repe_espaciada.png"
 
 Cuando estudias mucho en una sola sesión — lo que se conoce como "estudiar en bloque" — tu cerebro retiene la información a corto plazo. Sirve para el examen de mañana. Pero una semana después, la mayor parte ya desapareció.
 
-ACA IMAGEN: Gráfico simple mostrando la curva del olvido de Ebbinghaus — una línea que cae rápidamente en los primeros días después de estudiar, representando cómo se pierde el recuerdo con el tiempo sin repaso.
+![Curva del olvido: sin repaso, la retención cae rápido durante los primeros días](/blog/curva-del-olvido.svg)
 
 Este fenómeno lo describió el psicólogo alemán Hermann Ebbinghaus en el siglo XIX con su famosa **curva del olvido**: olvidamos la mayor parte de lo que aprendemos en las primeras 24 horas, y el proceso se acelera si no repasamos.
 

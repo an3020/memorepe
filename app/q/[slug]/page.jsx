@@ -149,6 +149,7 @@ export default async function QuizSlug({ params }) {
           memo<span style={{ color: '#059669' }}>repe</span>
         </a>
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+          <a href="/blog" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Blog</a>
           <a href="/explorar" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Explorar</a>
           <a href="/dashboard" style={{ fontSize: '13px', fontWeight: '500', color: '#065f46', background: '#d1fae5', border: '1px solid #6ee7b7', padding: '6px 14px', borderRadius: '8px', textDecoration: 'none' }}>
             Entrar
@@ -292,6 +293,7 @@ export default async function QuizSlug({ params }) {
           memo<span style={{ color: '#059669' }}>repe</span>
         </a>
         <div style={{ display: 'flex', gap: '16px' }}>
+          <a href="/blog" style={{ fontSize: '12px', color: '#d1d5db', textDecoration: 'none' }}>Blog</a>
           <a href="/explorar" style={{ fontSize: '12px', color: '#d1d5db', textDecoration: 'none' }}>Explorar</a>
           <a href="/privacidad" style={{ fontSize: '12px', color: '#d1d5db', textDecoration: 'none' }}>Privacidad</a>
           <a href="/terminos" style={{ fontSize: '12px', color: '#d1d5db', textDecoration: 'none' }}>Términos</a>

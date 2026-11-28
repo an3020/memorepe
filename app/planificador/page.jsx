@@ -665,6 +665,7 @@ export default function Planificador() {
         <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
           <a href="/dashboard" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Dashboard</a>
           <a href="/explorar" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Explorar</a>
+          <a href="/blog" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Blog</a>
           <a href="/planificador" style={{ fontSize: '13px', fontWeight: '500', color: '#111', textDecoration: 'none' }}>Planificador</a>
           <a href="/ayuda" style={{ fontSize: '13px', color: '#9ca3af', textDecoration: 'none' }}>Ayuda</a>
         </div>
