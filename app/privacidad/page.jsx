@@ -1,3 +1,9 @@
+export const metadata = {
+  title: "Política de privacidad | Memorepe",
+  description: "Cómo Memorepe recopila, usa y protege tus datos personales.",
+  alternates: { canonical: '/privacidad' },
+}
+
 export default function Privacidad() {
   return (
     <div style={{ minHeight: '100vh', background: 'white', fontFamily: 'Arial, sans-serif' }}>

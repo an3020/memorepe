@@ -4,6 +4,13 @@ import HeroRotativo from '@/app/components/HeroRotativo'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Memorepe: bancos de preguntas con repetición espaciada',
+  description: 'Estudia con bancos de preguntas universitarios y repetición espaciada. Planifica tu examen y llega preparado. Gratis.',
+  alternates: { canonical: '/' },
+}
 
 export default async function Home() {
   const cookieStore = await cookies()

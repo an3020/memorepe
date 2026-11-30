@@ -30,10 +30,12 @@ export async function generateMetadata({ params }) {
   return {
     title: art.title + ' — Memorepe',
     description: art.excerpt || '',
+    alternates: { canonical: 'https://memorepe.com/blog/' + slug },
     openGraph: {
       title: art.title + ' — Memorepe',
       description: art.excerpt || '',
       type: 'article',
+      publishedTime: art.date,
       url: 'https://memorepe.com/blog/' + slug,
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Memorepe: tu próximo examen ya tiene fecha' }],
     },
@@ -45,8 +47,27 @@ export default async function BlogArticulo({ params }) {
   const art = await getArticulo(slug)
   if (!art) notFound()
 
+  // Datos estructurados para Google (Article)
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: art.title,
+    description: art.excerpt || undefined,
+    datePublished: art.date,
+    dateModified: art.date,
+    inLanguage: 'es',
+    mainEntityOfPage: 'https://memorepe.com/blog/' + slug,
+    image: 'https://memorepe.com/og-image.png',
+    author: { '@type': 'Organization', name: 'Memorepe', url: 'https://memorepe.com' },
+    publisher: { '@type': 'Organization', name: 'Memorepe', url: 'https://memorepe.com' },
+  }
+
   return (
     <div style={{ minHeight: '100vh', background: 'white', fontFamily: 'Arial, sans-serif' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 24px', borderBottom: '1px solid #f0f0f0' }}>
         <a href="/" style={{ fontSize: '18px', fontWeight: '500', textDecoration: 'none', color: '#111' }}>
           memo<span style={{ color: '#059669' }}>repe</span>

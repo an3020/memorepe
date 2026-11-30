@@ -3,6 +3,12 @@ import path from 'path'
 import matter from 'gray-matter'
 import { estaPublicado } from '@/lib/blog'
 
+export const metadata = {
+  title: 'Blog: técnicas y consejos para estudiar mejor | Memorepe',
+  description: 'Técnicas de estudio, repetición espaciada y consejos para preparar parciales y exámenes de opción múltiple.',
+  alternates: { canonical: '/blog' },
+}
+
 // Publicación programada: el índice se calcula en cada visita para mostrar
 // solo las entradas cuya fecha ya llegó.
 export const dynamic = 'force-dynamic'

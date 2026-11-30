@@ -1,3 +1,9 @@
+export const metadata = {
+  title: "Centro de ayuda: cómo funciona Memorepe | Memorepe",
+  description: "Resuelve tus dudas sobre la repetición espaciada, los niveles de progreso y el planificador de exámenes de Memorepe.",
+  alternates: { canonical: '/ayuda' },
+}
+
 export default function Ayuda() {
   return (
     <div style={{ minHeight: '100vh', background: 'white', fontFamily: 'Arial, sans-serif' }}>

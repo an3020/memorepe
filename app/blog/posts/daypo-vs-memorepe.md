@@ -39,9 +39,9 @@ Cargás la fecha del parcial y la plataforma calcula **cuántas preguntas estudi
 
 Si tenés tus preguntas en un Word, un PDF o texto libre, Memorepe puede ayudarte a convertirlas en un banco sin tipearlas una por una.
 
-### 6. Interfaz sin publicidad, gratis y en español
+### 6. Gratis y en español
 
-Memorepe es gratuito y no muestra publicidad. Está pensado en particular para estudiantes universitarios de habla hispana.
+Memorepe es gratuito y está pensado en particular para estudiantes universitarios de habla hispana.
 
 ## Dónde Daypo puede ser mejor para vos
 
@@ -76,6 +76,6 @@ Podés [explorar los bancos públicos](/explorar), practicar sin registrarte con
 ## En resumen
 
 - Daypo y Memorepe comparten la base: **tests de opción múltiple** creados por usuarios.
-- Memorepe agrega **repetición espaciada, progreso por niveles, explicaciones, planificador e importación con IA**, sin publicidad.
+- Memorepe agrega **repetición espaciada, progreso por niveles, explicaciones, planificador e importación con IA**, todo gratis.
 - Daypo puede ser ideal para **tests rápidos y puntuales**.
 - Elegí según cuánto tiempo tenés y cuánto seguimiento necesitás.

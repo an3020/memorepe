@@ -1,3 +1,9 @@
+export const metadata = {
+  title: "Términos de servicio | Memorepe",
+  description: "Condiciones de uso de Memorepe: cuentas, contenido de los usuarios y uso de la plataforma.",
+  alternates: { canonical: '/terminos' },
+}
+
 export default function Terminos() {
   return (
     <div style={{ minHeight: '100vh', background: 'white', fontFamily: 'Arial, sans-serif' }}>

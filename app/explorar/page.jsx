@@ -6,6 +6,12 @@ import BuscadorExplorar from '@/app/components/BuscadorExplorar'
 import ModalQuiz from '@/app/components/ModalQuiz'
 import { mostrarEstudiando } from '@/lib/estudiando'
 
+export const metadata = {
+  title: 'Explorar bancos de preguntas para exámenes | Memorepe',
+  description: 'Busca entre los bancos de preguntas públicos de Memorepe: parciales universitarios, exámenes de ingreso y de manejo. Estudia gratis con repetición espaciada.',
+  alternates: { canonical: '/explorar' },
+}
+
 export default async function Explorar({ searchParams }) {
   const cookieStore = await cookies()
   const supabase = createServerClient(
@@ -98,6 +104,13 @@ export default async function Explorar({ searchParams }) {
   const completos = quizzes.filter(q => !q._parcial)
   const parciales = quizzes.filter(q => q._parcial)
   const primerParcialId = parciales[0]?.id
+
+  // Paginación: la página pesaba cientos de KB con todos los bancos. Se muestran de a 24
+  // y el enlace "Ver más" amplía la lista (es un enlace común, Google lo puede seguir).
+  const POR_PAGINA = 24
+  const pagina = Math.max(1, parseInt(params?.pagina, 10) || 1)
+  const visibles = quizzes.slice(0, pagina * POR_PAGINA)
+  const hayMas = quizzes.length > visibles.length
 
   // Registrar la búsqueda (admin: qué busca la gente y qué no encuentra)
   if (busqueda && !esBusquedaAutor) {
@@ -211,8 +224,9 @@ export default async function Explorar({ searchParams }) {
         )}
 
         {quizzes.length > 0 ? (
+          <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '12px' }}>
-            {quizzes.map(quiz => {
+            {visibles.map(quiz => {
               const catStyle = catColors[quiz.category] || catColors.otro
               const username = quiz.users?.username
               const fechaActualizacion = timeAgo(quiz.updated_at || quiz.created_at)
@@ -317,6 +331,20 @@ export default async function Explorar({ searchParams }) {
               )
             })}
           </div>
+          {hayMas && (
+            <div style={{ textAlign: 'center', marginTop: '24px' }}>
+              <p style={{ fontSize: '12px', color: '#9ca3af', marginBottom: '10px' }}>
+                Mostrando {visibles.length} de {quizzes.length}
+              </p>
+              <a
+                href={buildUrl(categoria, busqueda) + (buildUrl(categoria, busqueda).includes('?') ? '&' : '?') + 'pagina=' + (pagina + 1)}
+                style={{ display: 'inline-block', padding: '10px 24px', fontSize: '13px', fontWeight: '500', color: '#065f46', background: '#d1fae5', border: '1px solid #6ee7b7', borderRadius: '10px', textDecoration: 'none' }}
+              >
+                Ver más quizzes
+              </a>
+            </div>
+          )}
+          </>
         ) : (
           <div style={{ textAlign: 'center', padding: '60px 24px' }}>
             <p style={{ fontSize: '16px', fontWeight: '500', color: '#111', marginBottom: '8px' }}>
