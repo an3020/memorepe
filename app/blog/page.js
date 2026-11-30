@@ -60,7 +60,7 @@ export default function BlogIndex() {
             {articulos.map(art => (
               <a key={art.slug} href={'/blog/' + art.slug} style={{ textDecoration: 'none', display: 'block', border: '1px solid #e5e7eb', borderRadius: '12px', overflow: 'hidden', background: 'white' }}>
                 {art.image ? (
-                  <img src={art.image} alt={art.title} style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
+                  <img src={art.image} alt={art.title} style={{ width: '100%', height: 'auto', aspectRatio: '12 / 5', objectFit: 'cover', display: 'block' }} />
                 ) : (
                   <div style={{ width: '100%', height: '180px', background: '#f0fdf4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span style={{ fontSize: '40px' }}>📚</span>

@@ -10,6 +10,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { getNivel } from '@/lib/niveles'
 import { fechaAR, sumarDias } from '@/lib/fechas'
+import { estaPublicado } from '@/lib/blog'
 
 export const revalidate = 0
 
@@ -189,6 +190,7 @@ export default async function Dashboard({ searchParams }) {
         const { data } = matter(fs.readFileSync(path.join(postsDir, file), 'utf8'))
         return { slug: data.slug || file.replace('.md', ''), title: data.title || '', date: data.date || '', image: data.image || null }
       })
+      .filter(a => estaPublicado(a.date))
       .sort((a, b) => new Date(b.date) - new Date(a.date))
       .slice(0, 4)
     : []
@@ -421,7 +423,7 @@ export default async function Dashboard({ searchParams }) {
               {articulos.map(art => (
                 <a key={art.slug} href={'/blog/' + art.slug} style={{ textDecoration: 'none', display: 'block', background: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', overflow: 'hidden' }}>
                   {art.image ? (
-                    <img src={art.image} alt={art.title} style={{ width: '100%', height: '100px', objectFit: 'cover' }} />
+                    <img src={art.image} alt={art.title} style={{ width: '100%', height: 'auto', aspectRatio: '12 / 5', objectFit: 'cover', display: 'block' }} />
                   ) : (
                     <div style={{ width: '100%', height: '100px', background: '#f0fdf4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px' }}>📚</div>
                   )}

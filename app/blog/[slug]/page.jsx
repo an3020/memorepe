@@ -86,7 +86,7 @@ export default async function BlogArticulo({ params }) {
         </a>
 
         {art.image && (
-          <img src={art.image} alt={art.title} style={{ width: '100%', height: '280px', objectFit: 'cover', borderRadius: '12px', marginBottom: '32px' }} />
+          <img src={art.image} alt={art.title} style={{ width: '100%', height: 'auto', aspectRatio: '12 / 5', objectFit: 'cover', borderRadius: '12px', marginBottom: '32px' }} />
         )}
 
         <p style={{ fontSize: '11px', color: '#9ca3af', marginBottom: '8px' }}>
